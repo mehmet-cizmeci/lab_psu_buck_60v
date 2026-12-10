@@ -19,7 +19,7 @@ Laboratuvar güç kaynağının güç katı olarak tasarlandı: ön paneldeki ik
 ## Devre
 - **Kontrol:** TL494'ün iki hata yükselteci kullanılır: biri gerilim (CV), biri akım (CC) döngüsü. Tek uçlu mod (pin 13 = GND).
 - **Kapı sürücü:** IR2101 yalnız üst çıkışıyla (HO) kullanılır; BCP56/BCP53 emitör izleyici tampon kapıyı ≈ 1 A tepe akımla sürer.
-- **Bobin (L1):** iki adet KT130-26 toroid nüve üst üste, 26 tur, 2 × 1,0 mm emaye tel paralel (10 A altında ≈ 75 µH; sardıktan sonra ölçün).
+- **Bobin (L1):** iki adet KT130-26 toroid nüve üst üste, 26 tur, ≈ 1,5 mm² emaye tel (10 A altında ≈ 75 µH). Sarım ve montaj: [L1 bobini](#l1-bobini-sarım-ve-montaj).
 - **Korumalar:**
   - giriş sigortası F1 (6,3 A gecikmeli) ve tek yönlü TVS D12: giriş ters bağlanırsa TVS iletir, F1 atar;
   - çıkış sigortası F2 (10 A) ve ters diyot D4: çıkışa ters akü bağlanırsa F2 atar;
@@ -54,6 +54,31 @@ Laboratuvar güç kaynağının güç katı olarak tasarlandı: ön paneldeki ik
 - Q1 (IRF3710) ve D2 (MBR20200CT) kartın **altında yatık** durur; bacaklar 90° bükülür, sekmeler silikon ped + plastik burçla
   kart boyutundaki alüminyum plakaya bağlanır (sekmeler farklı potansiyelde, mutlaka izole edin). Plakanın üstüne SMD bölgesi için yalıtkan levha koyun.
 - Güç yollarının maskesi açıktır; lehim ve bakır telle takviye edilebilir.
+
+## L1 bobini: sarım ve montaj
+| | |
+|---|---|
+| Nüve | 2 × KT130-26 (sarı-beyaz demir tozu toroid) üst üste, AL ≈ 162 nH/tur² |
+| Tur sayısı | 26, **tek katman** |
+| Tel | toplam kesit ≈ 1,5 mm²: 2 × 1,0 mm **veya** 4 × 0,7 mm emaye tel paralel (en fazla 5–6 A için 3 × 0,7 mm yeterli) |
+| Tel boyu | tel başına ≈ 2 m (26 tur × ≈ 65 mm + iki uçta 10–15 cm pay); 4 × 0,7 mm için toplam ≈ 8 m |
+| Endüktans | boşta ≈ 95–120 µH, 10 A altında ≈ 75 µH |
+
+**Sarım**
+1. İki nüveyi delikleri hizalı olarak üst üste yapıştırın veya bantlayın. Keskin kenarlar emayeyi çizmesin diye üstünü ve altını bir kat kapton veya kâğıt bantla sarın (kartta 70 V var).
+2. Paralel telleri hafifçe birbirine bükün (metrede 15–20 büküm). Yan yana düz şerit hâlinde sarılırsa 26 tur tek katmana sığmaz.
+3. Demetin nüve deliğinden her geçişi bir turdur. 26 turu deliğin iç yüzeyinde yan yana dizerek çevreye eşit dağıtın, yaklaşık 300°'ye yayın; başlangıçla bitiş arasında 30–40° boşluk kalsın.
+
+**Montaj (yatay)**
+1. Bobin kartın üst yüzüne yatık oturur. Silkscreen'de **1 = SW**, **2 = VOUT**; her uç için üç adet 2 mm delik vardır.
+2. Sarımdaki boşluğu (başlangıç ve bitiş uçları) **1 (SW)** deliklerine bakacak şekilde çevirin ve SW ucunu en kısa yoldan indirin.
+3. Diğer ucu bobinin dış çevresi boyunca yarım tur dolaştırıp **2 (VOUT)** deliklerine götürün. Uzun yolu VOUT almalıdır; SW ucu uzarsa gürültü yayar. Bu ucu J9 tarafındaki FB/DTC tel atlamalarından uzak kenardan geçirin ve üstüne makaron ya da ısıyla daralan kılıf geçirin. Nüve deliğinden geçmediği için tur sayılmaz.
+4. Uçlarda 8–10 mm emayeyi kazıyın ve **her teli ayrı ayrı kalaylayın**. Telleri 2 + 1 + 1 ya da 2 + 2 olarak deliklere dağıtın ve alttan bol lehimle lehimleyin.
+5. Bobinin altına birkaç nokta silikon sürerek karta yapıştırın.
+
+**Kontrol:** iki uç arası ≈ 0 Ω (≈ 20 mΩ); LCR ölçerle kartta boşta ≈ 95–120 µH. Kalaylanmamış bir tel akım taşımaz, lehimden sonra bütün tellerin lehime gömüldüğüne bakın.
+
+**Başka bir nüve kullanılacaksa:** sarı-beyaz (-26) veya yeşil-mavi (-52) demir tozu nüveler uygundur. Kırmızı (-2) nüvenin geçirgenliği çok düşüktür; boyasız siyah/gri ferrit nüve hava aralığı yoksa 10 A'de doyar, kullanmayın. Nüveye 10 tur deneme sargısı sarıp ölçün: AL (nH/tur²) = L (nH) / 100, tur sayısı N = √(110 000 / AL).
 
 ## Üretim dosyaları (`uretim/`)
 | Dosya | İçerik |

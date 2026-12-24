@@ -119,3 +119,8 @@ Bazı Özdisan kodları stok durumuna göre seçilmiş **eşdeğer/muadil** par�
 Bu donanım tasarımı **CERN Open Hardware Licence Version 2 – Permissive (CERN-OHL-P v2)** ile lisanslanmıştır, bkz. [LICENSE](LICENSE).
 
 İzan Mekatronik — https://www.izanmekatronik.com.tr
+
+## Düzeltme: D8 (kırmızı HATA LED'i) yönü
+
+24.12.2026 öncesi dosyalarda D8 ters çizilmişti; LED baskıya göre takılırsa hata durumunda yanmaz.
+O dosyalarla üretilmiş kartlarda D8'i baskının tersine, 180° çevirerek takın. Güncel dosyalarda yön doğrudur.

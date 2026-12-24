@@ -9102,7 +9102,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 139.7 337.82 90)
+		(at 139.7 337.82 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9119,7 +9119,7 @@
 				(font
 					(size 1.1 1.1)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "KIRMIZI HATA"
@@ -9130,7 +9130,7 @@
 				(font
 					(size 1.1 1.1)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "lab_buck:LED_D3.0mm"

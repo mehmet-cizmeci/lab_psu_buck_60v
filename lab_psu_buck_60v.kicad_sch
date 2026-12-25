@@ -7,7 +7,7 @@
 	(title_block
 		(title "Lab PSU buck modulu 0.8-60 V / 10 A / 300 W - TL494 + IR2101 (giris 12-70 V)")
 		(date "2026-11-27")
-		(rev "0.5")
+		(rev "0.6")
 		(company "İzan Mekatronik")
 		(comment 1 "Bloklar arasi baglanti ayni isimli etiketlerle. GND, VIN, V12, REF ray netleri. Ayrinti: TASARIM.md")
 		(comment 2 "Kompanzasyon degerleri baslangictir; tezgahta yuk basamagiyla dogrulanmali.")
@@ -19684,7 +19684,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "15k"
 			(at 80.556 263.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19727,7 +19727,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603SAJ0473T5E"
+		(property "MPN" "0603SAF1502T5E"
 			(at 78.74 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -21694,7 +21694,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "15k"
 			(at 80.556 329.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21737,7 +21737,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603SAJ0473T5E"
+		(property "MPN" "0603SAF1502T5E"
 			(at 78.74 327.66 0)
 			(hide yes)
 			(show_name no)

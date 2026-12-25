@@ -24,7 +24,7 @@ Laboratuvar güç kaynağının güç katı olarak tasarlandı: ön paneldeki ik
   - giriş sigortası F1 (6,3 A gecikmeli) ve tek yönlü TVS D12: giriş ters bağlanırsa TVS iletir, F1 atar;
   - çıkış sigortası F2 (10 A) ve ters diyot D4: çıkışa ters akü bağlanırsa F2 atar;
   - hızlı aşırı akım kesmesi (≈ 12 A, karşılaştırıcı → DTC), yumuşak başlatma;
-  - sürgü (orta) teli koparsa ayar 0'a düşer; kontrol teli kopma algılaması için [bilinen sınırlara](ARIZA_ARAMA.md#bilinen-sınırlar) bakın;
+  - sürgü (orta) teli koparsa ayar 0'a düşer; GND tellerinden biri koparsa çıkış kapanır (Rev 0.6, hesapla; kart üzerinde henüz denenmedi);
   - soğutucuya NC termostat girişi (J9).
 - Asenkron yapı çıkıştan girişe akım basmaz; akü veya kondansatör bağlı çıkışta güvenlidir.
 - Çıkış eksisi (OUT−) şönt üzerinden geçtiği için **şaseye bağlanmaz**; kanallar seri bağlanmaz.
@@ -97,7 +97,8 @@ Laboratuvar güç kaynağının güç katı olarak tasarlandı: ön paneldeki ik
 - **Yeri:** alüminyum soğutucuda, Q1 ile D2’nin arasında. Metal gövdeliyse ince silikon ped veya kapton bantla yalıtın.
 - **Bağlantı:** iki ucu J9’a; yönü yoktur. Termostat kullanılmıyorsa J9’u köprüleyin.
 - **Takmadan önce:** soğukken iki uç arası ≈ 0 Ω olmalı; sıcak hava veya havya yakınında ≈ 70 °C’de açılmalıdır.
-- **Taktıktan sonra:** küçük bir yükle çalışırken termostatı J9’dan ayırın; çıkış kapanmalıdır. Kapanmıyorsa ısı koruması sizde çalışmıyordur (koruma eşiği sınırda, bilinen sınır). Bu durumda kartı yüksek akımda başında beklemeden çalıştırmayın.
+- **Taktıktan sonra:** küçük bir yükle çalışırken termostatı J9’dan ayırın; çıkış kapanmalıdır. Kapanmıyorsa R29 ve R30’un 15 kΩ olduğunu kontrol edin (Rev 0.5 ve öncesinde 47 kΩ’dur, koruma güvenilir değildir).
+- **Dikkat:** soğutucu ≈ 50 °C’ye soğuyunca termostat kapanır ve **çıkış kendiliğinden geri gelir**.
 
 ## Üretim dosyaları (`uretim/`)
 | Dosya | İçerik |
@@ -123,7 +124,7 @@ Bazı Özdisan kodları stok durumuna göre seçilmiş **eşdeğer/muadil** par�
 - Karta özel semboller, footprint'ler ve 3D modeller `kutuphane/` altındadır (`lab_buck`); proje kütüphane tablosu bunları otomatik bulur.
   Diğer parçalar KiCad'in standart kütüphanelerindendir.
 - Tasarım kuralları `lab_psu_buck_60v.kicad_dru` içindedir (hat ≥ 0,5 mm, dolgu–yol 1 mm, üst yüzde dolgu yok).
-- DRC 0, ERC 0, şema–kart uyumu tam (Rev 0.5).
+- DRC 0, ERC 0, şema–kart uyumu tam (Rev 0.6). DRC yalnız D4 ve D7 yazı çizgilerinin deliğe değdiğini bildiren 3 uyarı verir; Gerber’de bu çizgiler kırpılır.
 
 ## Test durumu
 Rev 0.4 kartından iki adet kuruldu ve **çalıştı** (Aralık 2026):
@@ -135,7 +136,7 @@ Rev 0.4 kartından iki adet kuruldu ve **çalıştı** (Aralık 2026):
 | 31 V giriş | Çalışıyor |
 | Panel volt/ampermetresi (HW808-813 V3.0) | Çalışıyor |
 
-**Henüz denenmedi:** 60 V çıkış, 10 A sürekli akım, tam yükte ısınma, termostat koruması ve yük basamağı. Rev 0.5'teki R40 ve ek GND teli tasarım dosyalarında denetlendi (ERC/DRC 0), bu sürümden kart henüz üretilmedi.
+**Henüz denenmedi:** 60 V çıkış, 10 A sürekli akım, tam yükte ısınma, termostat koruması ve yük basamağı. Rev 0.5 ve 0.6 değişiklikleri (R40, ek GND teli, 15 kΩ koruma dirençleri, maske açıklıkları) hesap ve ERC/DRC ile denetlendi; bu sürümlerden kart henüz üretilmedi.
 
 ## İlk çalıştırma ve uyarılar
 - **Adım adım devreye alma, entegre uçlarındaki referans gerilimler ve arıza arama: [ARIZA_ARAMA.md](ARIZA_ARAMA.md)**
@@ -145,12 +146,19 @@ Rev 0.4 kartından iki adet kuruldu ve **çalıştı** (Aralık 2026):
 - Q1 ve D2 soğutucusuz çalıştırılmamalıdır.
 
 ## Sürüm
-**Rev 0.5** (Aralık 2026)
+**Rev 0.6** (Aralık 2026)
 
 ## Lisans
 Bu donanım tasarımı **CERN Open Hardware Licence Version 2 – Permissive (CERN-OHL-P v2)** ile lisanslanmıştır, bkz. [LICENSE](LICENSE).
 
 İzan Mekatronik — https://www.izanmekatronik.com.tr
+
+## Rev 0.6 değişiklikleri (25.12.2026)
+
+| Değişiklik | Rev 0.4 / 0.5 kartı olanlar ne yapmalı |
+|---|---|
+| **Kopma ve termostat koruması güçlendirildi:** R29 ve R30 47 kΩ yerine **15 kΩ**. Tel koptuğunda koruma girişi hesapla ≈ 3,8–4,8 V olur, eşik ≈ 2,4 V'tur. Aşırı akım eşiği (≈ 12 A) değişmedi | R29 ve R30'u 15 kΩ ile değiştirin ya da her birinin **üstüne paralel 22 kΩ** lehimleyin (47 ∥ 22 ≈ 15 kΩ) |
+| **Lehim maskesi açıklıkları eklendi:** bütün delikli pedler ve tel atlama delikleri | Evde maskesiz üretilen kartta gerek yok. Fabrikaya sipariş verecekseniz Rev 0.6 Gerber'lerini kullanın |
 
 ## Rev 0.5 değişiklikleri (25.12.2026)
 | Değişiklik | Rev 0.4 kartı olanlar ne yapmalı |

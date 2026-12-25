@@ -108,6 +108,7 @@ U2'nin ikinci yarısı bir karşılaştırıcıdır: **pin 5, pin 6'dan yükseks
    - J9'un iki ucunda da gerilim varsa I potunun kontrol teli yok (J8'de 3–4).
    - J9'un yalnız bir ucunda gerilim varsa termostat açık ya da takılı değil (J9'u köprüleyin).
    - Üçü de 0 V ise pin 1'i ölçün; yüksekse akım ölçümü hatalıdır (RS1, R7, R8).
+   - Tel koptuğunda veya termostat açıldığında pin 5 ≈ 4–5 V olmalıdır (Rev 0.6, R29 ve R30 15 kΩ). Bağlantı tamamlanınca kart kendiliğinden yeniden çalışır.
 3. İkisi de doğruysa ve pin 7 hâlâ ≈ 10 V ise U2 arızalıdır.
 
 **Ayırma testi:** D7'nin bir ucunu kaldırın. PWM geliyorsa U1 sağlamdır. Bu hâlde koruma çalışmaz; yalnız 12 V ile deneyin ve D7'yi geri lehimleyin.
@@ -139,6 +140,6 @@ DSN-VC288 tipi (denenen kart: HW808-813 V3.0) akımı **eksi hattan** ve **tek y
 - Farklı bir modelde önce ince siyah ile kalın siyah arasında bip olduğunu doğrulayın.
 
 ## Bilinen sınırlar
-- **Kopma ve termostat koruması zayıf:** Tek tel koptuğunda koruma girişi hesapla ≈ 1,9–2,5 V'a çıkar, eşik ise 2,38 V'tur. Kart kapanmayabilir. Termostata tek başına güvenmeyin. Hangi termostat kullanılır ve nasıl denenir: [README](README.md#termostat-j9-ne-kullanılmalı).
-- **Lehim maskesi:** L1 ve R40 dışındaki delikli pedlerde maske açıklığı tanımlı değildir. Fabrikada maskeli üretim yaptıracaksanız önce `B.Mask` açıklıklarını ekleyin. Evde maskesiz üretimi etkilemez.
+- **Rev 0.5 ve öncesinde kopma ve termostat koruması zayıftır:** R29 ve R30 47 kΩ iken koruma girişi hesapla ≈ 1,7–2,1 V'ta kalır, eşik ≈ 2,4 V'tur; kart kapanmayabilir. Rev 0.6'da ikisi de 15 kΩ'dur. Eski kartta 15 kΩ ile değiştirin veya üstlerine paralel 22 kΩ lehimleyin. Düzeltme hesapla doğrulandı, kart üzerinde henüz denenmedi. Termostat seçimi: [README](README.md#termostat-j9-ne-kullanılmalı).
+- **Rev 0.5 ve öncesinin Gerber'lerinde lehim maskesi:** Delikli pedlerin çoğunda açıklık yoktur. Fabrika üretimi için Rev 0.6 dosyalarını kullanın.
 - Kompanzasyon değerleri başlangıç değerleridir, yük basamağıyla doğrulanmamıştır.

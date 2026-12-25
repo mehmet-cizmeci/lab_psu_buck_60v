@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.1"
     },
-    "CreationDate": "2026-12-25T14:44:36+03:00"
+    "CreationDate": "2026-12-25T15:32:12+03:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "lab_psu_buck_60v",
       "GUID": "6c61625f-7073-4755-9f62-75636b5f3630",
-      "Revision": "0.5"
+      "Revision": "0.6"
     },
     "Size": {
       "X": 120.1,

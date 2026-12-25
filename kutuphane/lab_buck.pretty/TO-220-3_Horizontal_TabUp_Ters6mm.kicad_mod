@@ -232,7 +232,7 @@
 		(at 0 0)
 		(size 1.905 2)
 		(drill 1.1)
-		(layers "*.Cu")
+		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(teardrops
 			(best_length_ratio 0.8)
@@ -251,7 +251,7 @@
 		(at 2.54 0)
 		(size 1.905 2)
 		(drill 1.1)
-		(layers "*.Cu")
+		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(teardrops
 			(best_length_ratio 0.8)
@@ -270,7 +270,7 @@
 		(at 5.08 0)
 		(size 1.905 2)
 		(drill 1.1)
-		(layers "*.Cu")
+		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(teardrops
 			(best_length_ratio 0.8)

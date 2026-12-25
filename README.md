@@ -136,9 +136,13 @@ Rev 0.4 kartından iki adet kuruldu ve çalıştı:
 | Gerilim (CV) ve akım (CC) ayarı | Çalışıyor |
 | 6 V 0,5 A DC motor, kalkış dâhil | Çalışıyor |
 | 31 V giriş | Çalışıyor |
+| 60 V çıkış | Çalışıyor |
+| 10 A sürekli akım | Çalışıyor |
+| Tam yükte ısınma | Uygun |
+| Termostat koruması (J9) | Çalışıyor |
 | Panel volt/ampermetresi (HW808-813 V3.0) | Çalışıyor |
 
-**Henüz denenmedi:** 60 V çıkış, 10 A sürekli akım, tam yükte ısınma, termostat koruması ve yük basamağı. Rev 0.5 ve 0.6 değişiklikleri (R40, ek GND teli, 15 kΩ koruma dirençleri, maske açıklıkları) hesap ve ERC/DRC ile denetlendi; bu sürümlerden kart henüz üretilmedi.
+**Henüz denenmedi:** yük basamağı (ani yük değişimi). Rev 0.5 ve 0.6 değişiklikleri (R40, ek GND teli, 15 kΩ koruma dirençleri, maske açıklıkları) hesap ve ERC/DRC ile denetlendi; bu sürümlerden kart henüz üretilmedi.
 
 ## İlk çalıştırma ve uyarılar
 - **Adım adım devreye alma, entegre uçlarındaki referans gerilimler ve arıza arama: [ARIZA_ARAMA.md](ARIZA_ARAMA.md)**

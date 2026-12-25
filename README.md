@@ -127,7 +127,9 @@ Bazı Özdisan kodları stok durumuna göre seçilmiş **eşdeğer/muadil** par�
 - DRC 0, ERC 0, şema–kart uyumu tam (Rev 0.6). DRC yalnız D4 ve D7 yazı çizgilerinin deliğe değdiğini bildiren 3 uyarı verir; Gerber’de bu çizgiler kırpılır.
 
 ## Test durumu
-Rev 0.4 kartından iki adet kuruldu ve **çalıştı** (Aralık 2026):
+✅ **Test edildi, onaylandı** (25 Aralık 2026)
+
+Rev 0.4 kartından iki adet kuruldu ve çalıştı:
 
 | Denendi | Sonuç |
 |---|---|

@@ -24,7 +24,7 @@ Laboratuvar güç kaynağının güç katı olarak tasarlandı: ön paneldeki ik
   - giriş sigortası F1 (6,3 A gecikmeli) ve tek yönlü TVS D12: giriş ters bağlanırsa TVS iletir, F1 atar;
   - çıkış sigortası F2 (10 A) ve ters diyot D4: çıkışa ters akü bağlanırsa F2 atar;
   - hızlı aşırı akım kesmesi (≈ 12 A, karşılaştırıcı → DTC), yumuşak başlatma;
-  - pot telleri koparsa ayar 0'a düşer (çıkış kapanır);
+  - sürgü (orta) teli koparsa ayar 0'a düşer; kontrol teli kopma algılaması için [bilinen sınırlara](ARIZA_ARAMA.md#bilinen-sınırlar) bakın;
   - soğutucuya NC termostat girişi (J9).
 - Asenkron yapı çıkıştan girişe akım basmaz; akü veya kondansatör bağlı çıkışta güvenlidir.
 - Çıkış eksisi (OUT−) şönt üzerinden geçtiği için **şaseye bağlanmaz**; kanallar seri bağlanmaz.
@@ -34,7 +34,7 @@ Laboratuvar güç kaynağının güç katı olarak tasarlandı: ön paneldeki ik
 ## Bağlantılar
 | Konnektör | Pinler |
 |---|---|
-| J3 GİRİŞ 12–70 V | 1 = +, 2 = GND |
+| J3 GİRİŞ 12–70 V | **1 = GND (J1 tarafı), 2 = +** |
 | J2 ÇIKIŞ 0–60 V | 1 = +, 2 = − |
 | J1 yardımcı besleme | 1 = GND, 2 = +5 V, 3 = +12 V |
 | J7 V POT, J8 I POT | 10 kΩ lineer pot; 3 ve 4 numaralı pinler pot GND ucuna **ayrı tellerle** (kopma algılama) |
@@ -48,7 +48,7 @@ Laboratuvar güç kaynağının güç katı olarak tasarlandı: ön paneldeki ik
 
 - Bakır yalnız **alt yüzde**; evde (toner/lazer) veya tek katman sipariş olarak üretilebilir. SMD parçalar alt yüzde, THT parçalar üst yüzde.
 - Üst yüzdeki (F.Cu) yollar ve vialar **tel atlamalarını** gösterir; Gerber'e F.Cu basılmaz:
-  - 5 kalın GND teli (1,5 mm delik): ≈ 17, 22, 27, 26 ve 7 mm,
+  - 6 kalın GND teli (1,5 mm delik): ≈ 17, 22, 27, 26, 7 ve 26 mm. Sonuncusu giriş GND'sini (J3) doğrudan C2/C4'e taşır; giriş akımı buradan geçtiği için 1,2–1,5 mm çaplı yalıtkanlı tel kullanın,
   - 4 ince sinyal teli (0,5 mm delik): SW ≈ 10 mm, VPOT_K ≈ 12 mm, DTC ≈ 20 mm, FB ≈ 12 mm.
 - 0 Ω köprüler (R1, R37–R39 1206; R20, R21, R41 2512) SMD bölgesindeki yol geçişleridir.
 - Q1 (IRF3710) ve D2 (MBR20200CT) kartın **altında yatık** durur; bacaklar 90° bükülür, sekmeler silikon ped + plastik burçla
@@ -104,23 +104,41 @@ Bazı Özdisan kodları stok durumuna göre seçilmiş **eşdeğer/muadil** par�
 - Karta özel semboller, footprint'ler ve 3D modeller `kutuphane/` altındadır (`lab_buck`); proje kütüphane tablosu bunları otomatik bulur.
   Diğer parçalar KiCad'in standart kütüphanelerindendir.
 - Tasarım kuralları `lab_psu_buck_60v.kicad_dru` içindedir (hat ≥ 0,5 mm, dolgu–yol 1 mm, üst yüzde dolgu yok).
-- DRC 0, ERC 0, şema–kart uyumu tam (Rev 0.4).
+- DRC 0, ERC 0, şema–kart uyumu tam (Rev 0.5).
+
+## Test durumu
+Rev 0.4 kartından iki adet kuruldu ve **çalıştı** (Aralık 2026):
+
+| Denendi | Sonuç |
+|---|---|
+| Gerilim (CV) ve akım (CC) ayarı | Çalışıyor |
+| 6 V 0,5 A DC motor, kalkış dâhil | Çalışıyor |
+| 31 V giriş | Çalışıyor |
+| Panel volt/ampermetresi (HW808-813 V3.0) | Çalışıyor |
+
+**Henüz denenmedi:** 60 V çıkış, 10 A sürekli akım, tam yükte ısınma, termostat koruması ve yük basamağı. Rev 0.5'teki R40 ve ek GND teli tasarım dosyalarında denetlendi (ERC/DRC 0), bu sürümden kart henüz üretilmedi.
 
 ## İlk çalıştırma ve uyarılar
+- **Adım adım devreye alma, entegre uçlarındaki referans gerilimler ve arıza arama: [ARIZA_ARAMA.md](ARIZA_ARAMA.md)**
 - Kartta **70 V DC'ye kadar** gerilim ve yüksek akım vardır. İlk denemeyi akım sınırlı bir kaynakla, düşük giriş geriliminde yapın.
 - Önce yardımcı beslemeyi (+12 V) verip TL494 osilatörünü ve kapı sinyalini kontrol edin, sonra ana girişi yavaşça yükseltin.
 - Kompanzasyon değerleri başlangıç değerleridir; tezgâhta yük basamağı ile doğrulanmalıdır. L1 endüktansını DC öngerilim altında ölçün.
 - Q1 ve D2 soğutucusuz çalıştırılmamalıdır.
 
 ## Sürüm
-**Rev 0.4** (Kasım 2026)
+**Rev 0.5** (Aralık 2026)
 
 ## Lisans
 Bu donanım tasarımı **CERN Open Hardware Licence Version 2 – Permissive (CERN-OHL-P v2)** ile lisanslanmıştır, bkz. [LICENSE](LICENSE).
 
 İzan Mekatronik — https://www.izanmekatronik.com.tr
 
-## Düzeltme: D8 (kırmızı HATA LED'i) yönü
+## Rev 0.5 değişiklikleri (25.12.2026)
+| Değişiklik | Rev 0.4 kartı olanlar ne yapmalı |
+|---|---|
+| **D8 (kırmızı HATA LED'i) yönü düzeltildi** | LED'i baskının tersine, 180° çevirerek takın |
+| **J3 yönü belgelerde düzeltildi: pin 1 = GND, pin 2 = +.** Kart ve üzerindeki yazı doğruydu, eski README tersini yazıyordu | Kart üzerindeki GND / +70V yazısına uyun |
+| **R40 (2,2 kΩ 5 W taş direnç)** eklendi: boşta kaçak gerilimi düşürür | Direnci J2'nin 1 ve 2 numaralı uçları arasına bağlayın |
+| **Giriş GND teli** eklendi: J3 GND'sinden C2/C4 eksisine 1,5 mm tel | J3 pin 1 ile C4'ün eksi bacağı arasına alttan yalıtkanlı kalın tel lehimleyin |
 
-24.12.2026 öncesi dosyalarda D8 ters çizilmişti; LED baskıya göre takılırsa hata durumunda yanmaz.
-O dosyalarla üretilmiş kartlarda D8'i baskının tersine, 180° çevirerek takın. Güncel dosyalarda yön doğrudur.
+Devreye alma ve arıza arama: [ARIZA_ARAMA.md](ARIZA_ARAMA.md)

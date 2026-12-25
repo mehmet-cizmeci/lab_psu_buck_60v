@@ -7,7 +7,7 @@
 	(title_block
 		(title "Lab PSU buck modulu 0.8-60 V / 10 A / 300 W - TL494 + IR2101 (giris 12-70 V)")
 		(date "2026-11-27")
-		(rev "0.4")
+		(rev "0.5")
 		(company "İzan Mekatronik")
 		(comment 1 "Bloklar arasi baglanti ayni isimli etiketlerle. GND, VIN, V12, REF ray netleri. Ayrinti: TASARIM.md")
 		(comment 2 "Kompanzasyon degerleri baslangictir; tezgahta yuk basamagiyla dogrulanmali.")
@@ -11218,7 +11218,7 @@
 				)
 			)
 		)
-		(property "Not" "Degson DG950 vidali klemens 2P 9.5 mm, 30 A, 4 mm2; GIRIS 12-70 V DC: 1=+ 2=GND"
+		(property "Not" "Degson DG950 vidali klemens 2P 9.5 mm, 30 A, 4 mm2; GIRIS 12-70 V DC: 1=GND 2=+"
 			(at 20.32 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -26041,6 +26041,241 @@
 			(project "lab_psu_buck_60v"
 				(path "/6a5b1027-f6f0-5993-839d-1093d79e8046"
 					(reference "L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 322.58 43.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "da69447e-51f2-51f6-8942-ae97f1294138")
+	)
+	(wire
+		(pts
+			(xy 322.58 43.18) (xy 332.74 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a20cb661-e9e8-5511-b3e2-06f7fb3e8a13")
+	)
+	(wire
+		(pts
+			(xy 332.74 43.18) (xy 332.74 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6fa991f-08a0-5da7-a581-23cc30974816")
+	)
+	(wire
+		(pts
+			(xy 332.74 52.07) (xy 332.74 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f2ad0d8-1592-5d28-9569-559f38f37b0a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 332.74 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9f8841b1-c79b-59fe-9d22-25788d0f57f5")
+		(property "Reference" "R40"
+			(at 332.74 59.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.2k 5W"
+			(at 332.74 61.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "lab_buck:R_Tas_5W_Dik"
+			(at 332.74 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 332.74 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 332.74 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 332.74 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Tedarikci" ""
+			(at 332.74 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Uretici" ""
+			(at 332.74 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Not" "tas direnc, minimum yuk: bosta kacak gerilimi dusurur (60 V -> 1.64 W)"
+			(at 332.74 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7173ccbb-be50-54dc-a36f-a849ce899feb")
+		)
+		(pin "2"
+			(uuid "7c26f6e3-685a-5889-a80c-09a004231dba")
+		)
+		(instances
+			(project "lab_psu_buck_60v"
+				(path "/6a5b1027-f6f0-5993-839d-1093d79e8046"
+					(reference "R40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 332.74 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ab18dc1-759a-5f04-82d9-553ea95f9178")
+		(property "Reference" "#PWR0057"
+			(at 332.74 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 332.74 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 332.74 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 332.74 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 332.74 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d4adc301-0929-5768-a989-d539d7ad85c3")
+		)
+		(instances
+			(project "lab_psu_buck_60v"
+				(path "/6a5b1027-f6f0-5993-839d-1093d79e8046"
+					(reference "#PWR0057")
 					(unit 1)
 				)
 			)

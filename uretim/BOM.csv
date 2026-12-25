@@ -22,7 +22,7 @@
 1;J2;CIKIS 0-60V;TerminalBlock_Degson_DG950_1x02_P9.50mm;DEGSON;DG950-9.5-02P-14-00AH;DG950-9.5-02P-14-00AH;;CIKIS: 1=+ 2=- (cikis eksisi sasiye baglanmaz)
 1;J12;FAN 12V;PinHeader_1x02_P2.54mm_Vertical;KLS;L-KLS1-207-1-40-S-3X13.5;L-KLS1-207-1-40-S-3X13.5;C2337;fan 12 V
 1;J1;GIRIS;TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal;DEGSON;DG128-5.0-03P-14-00AH;DG128-5.0-03P-14-00AH;C691861;yardimci besleme: 1=GND 2=+5V 3=+12V
-1;J3;GİRİŞ 12-70V;TerminalBlock_Degson_DG950_1x02_P9.50mm;DEGSON;DG950-9.5-02P-14-00AH;DG950-9.5-02P-14-00AH;;GIRIS 12-70 V DC: 1=+ 2=GND
+1;J3;GİRİŞ 12-70V;TerminalBlock_Degson_DG950_1x02_P9.50mm;DEGSON;DG950-9.5-02P-14-00AH;DG950-9.5-02P-14-00AH;;GIRIS 12-70 V DC: 1=GND 2=+
 1;J8;I POT;PinHeader_1x04_P2.54mm_Vertical;KLS;L-KLS1-207-1-40-S-3X13.5;L-KLS1-207-1-40-S-3X13.5;C2337;"I POT, 10k lineer; 3 ve 4 pot GND ucuna ayri tellerle"
 1;J10;IMON 0.2V/A;PinHeader_1x02_P2.54mm_Vertical;KLS;L-KLS1-207-1-40-S-3X13.5;L-KLS1-207-1-40-S-3X13.5;C2337;IMON 0,2 V/A (panel ampermetresi / MCU)
 1;J11;METRE;PinHeader_1x03_P2.54mm_Vertical;KLS;L-KLS1-207-1-40-S-3X13.5;L-KLS1-207-1-40-S-3X13.5;C2337;panel volt/ampermetre: 1=+5V 2=CIKIS- 3=CIKIS+
@@ -69,3 +69,4 @@ Ek / kart disi malzemeler
 1;J9;NC termostat 70 C (KSD9700 tipi);;;;;;kart disi, yerel temin
 ~6 m;L1;1,0 mm emaye bakir tel;;;;;;kart disi, yerel temin
 1;-;kart boyu aluminyum soguatma plakasi + M3 burc;;;;;;"kart disi; Q1 ve D2 izoleli baglanir"
+1;R40;2.2k 5W;R_Tas_5W_Dik;;;;;tas direnc (minimum yuk), yerel temin - dik montaj

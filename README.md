@@ -38,7 +38,7 @@ Laboratuvar güç kaynağının güç katı olarak tasarlandı: ön paneldeki ik
 | J2 ÇIKIŞ 0–60 V | 1 = +, 2 = − |
 | J1 yardımcı besleme | 1 = GND, 2 = +5 V, 3 = +12 V |
 | J7 V POT, J8 I POT | 10 kΩ lineer pot; 3 ve 4 numaralı pinler pot GND ucuna **ayrı tellerle** (kopma algılama) |
-| J9 TERMOSTAT | NC termostat (70 °C); kullanılmıyorsa köprüleyin |
+| J9 TERMOSTAT | NC termostat (70 °C, ör. KSD9700); [hangisi ve nasıl takılır](#termostat-j9-ne-kullanılmalı). Kullanılmıyorsa köprüleyin |
 | J10 IMON | 0,2 V/A akım çıkışı (panel ölçeri veya mikrodenetleyici) |
 | J11 METRE | panel volt/ampermetresi: 1 = +5 V, 2 = ÇIKIŞ−, 3 = ÇIKIŞ+ |
 | J12 FAN | 12 V fan |
@@ -79,6 +79,25 @@ Laboratuvar güç kaynağının güç katı olarak tasarlandı: ön paneldeki ik
 **Kontrol:** iki uç arası ≈ 0 Ω (≈ 20 mΩ); LCR ölçerle kartta boşta ≈ 95–120 µH. Kalaylanmamış bir tel akım taşımaz, lehimden sonra bütün tellerin lehime gömüldüğüne bakın.
 
 **Başka bir nüve kullanılacaksa:** sarı-beyaz (-26) veya yeşil-mavi (-52) demir tozu nüveler uygundur. Kırmızı (-2) nüvenin geçirgenliği çok düşüktür; boyasız siyah/gri ferrit nüve hava aralığı yoksa 10 A'de doyar, kullanmayın. Nüveye 10 tur deneme sargısı sarıp ölçün: AL (nH/tur²) = L (nH) / 100, tur sayısı N = √(110 000 / AL).
+
+## Termostat (J9): ne kullanılmalı?
+
+![Termostat modelleri, soğutucuya montaj ve J9 bağlantısı](gorseller/termostat.png)
+
+**70 °C, NC (normalde kapalı), kendiliğinden geri kapanan bimetal termostat** kullanın. NTC veya PTC sensör **olmaz**; J9 ölçüm girişi değil, anahtar girişidir.
+
+| | KSD9700 (önerilen) | KSD301 (vidalı seçenek) |
+|---|---|---|
+| Sipariş ederken | KSD9700, 70 °C, NC, 250 V 5 A | KSD301, 70 °C, NC, 250 V 10 A |
+| Biçim | yassı, ≈ 20 × 7 × 3 mm, telleri hazır | yuvarlak, flanşlı, fiş uçlu |
+| Açılma / geri kapanma | ≈ 70 ± 5 °C / ≈ 50 °C | ≈ 70 °C / üreticiye göre değişir |
+| Montaj | termal macun ve kelepçeyle | flanşından vidayla |
+
+- **NO (normalde açık) olanı almayın.** İlan başlığında "NC", "N.C." ya da "normally closed" yazmalı.
+- **Yeri:** alüminyum soğutucuda, Q1 ile D2’nin arasında. Metal gövdeliyse ince silikon ped veya kapton bantla yalıtın.
+- **Bağlantı:** iki ucu J9’a; yönü yoktur. Termostat kullanılmıyorsa J9’u köprüleyin.
+- **Takmadan önce:** soğukken iki uç arası ≈ 0 Ω olmalı; sıcak hava veya havya yakınında ≈ 70 °C’de açılmalıdır.
+- **Taktıktan sonra:** küçük bir yükle çalışırken termostatı J9’dan ayırın; çıkış kapanmalıdır. Kapanmıyorsa ısı koruması sizde çalışmıyordur (koruma eşiği sınırda, bilinen sınır). Bu durumda kartı yüksek akımda başında beklemeden çalıştırmayın.
 
 ## Üretim dosyaları (`uretim/`)
 | Dosya | İçerik |

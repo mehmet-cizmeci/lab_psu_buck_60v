@@ -139,6 +139,6 @@ DSN-VC288 tipi (denenen kart: HW808-813 V3.0) akımı **eksi hattan** ve **tek y
 - Farklı bir modelde önce ince siyah ile kalın siyah arasında bip olduğunu doğrulayın.
 
 ## Bilinen sınırlar
-- **Kopma ve termostat koruması zayıf:** Tek tel koptuğunda koruma girişi hesapla ≈ 1,9–2,5 V'a çıkar, eşik ise 2,38 V'tur. Kart kapanmayabilir. Termostata tek başına güvenmeyin.
+- **Kopma ve termostat koruması zayıf:** Tek tel koptuğunda koruma girişi hesapla ≈ 1,9–2,5 V'a çıkar, eşik ise 2,38 V'tur. Kart kapanmayabilir. Termostata tek başına güvenmeyin. Hangi termostat kullanılır ve nasıl denenir: [README](README.md#termostat-j9-ne-kullanılmalı).
 - **Lehim maskesi:** L1 ve R40 dışındaki delikli pedlerde maske açıklığı tanımlı değildir. Fabrikada maskeli üretim yaptıracaksanız önce `B.Mask` açıklıklarını ekleyin. Evde maskesiz üretimi etkilemez.
 - Kompanzasyon değerleri başlangıç değerleridir, yük basamağıyla doğrulanmamıştır.
